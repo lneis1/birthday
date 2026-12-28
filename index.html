@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy 22nd, Anannya</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+  :root { --sky:#c3daec; --cherry:#a3112b; --butter:#ffe59a; --paper:#fffefb; --ink:#3a1620; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--sky); color:var(--ink); font:400 1.2rem/1.6 Kalam,cursive; overflow-x:hidden; }
+  h1,h2 { font-family:"Yeseva One",serif; font-weight:400; color:var(--cherry); line-height:1.05; text-wrap:balance; }
+  button { font:inherit; color:inherit; border:0; background:none; cursor:pointer; }
+  button:focus-visible { outline:4px solid var(--cherry); outline-offset:6px; }
+
+  header { padding:9vh 20px 20px; text-align:center; }
+  h1 { font-size:clamp(3.2rem,11vw,8.5rem); }
+  header p { margin-top:18px; }
+
+  .collage { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; max-width:1200px; margin:auto; padding:30px 12px 90px; }
+  .photo { position:relative; padding:0; margin:-6px; transform:rotate(var(--tilt)); perspective:1100px; }
+  .photo[hidden] { display:none; }
+  .photo:hover,.photo:focus-visible,.photo.flipped { z-index:5; }
+  .tall { width:clamp(158px,23vw,260px); aspect-ratio:4/5; }
+  .square { width:clamp(162px,24vw,270px); aspect-ratio:1; }
+  .wide { width:clamp(270px,34vw,390px); aspect-ratio:4/3; }
+  .print { position:absolute; inset:0; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.3,.8,.3,1); }
+  .flipped .print { transform:rotateY(180deg); }
+  .face { position:absolute; inset:0; background:var(--paper); box-shadow:0 5px 14px rgba(58,22,32,.28); -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+  .front { padding:9px; }
+  .front img { display:block; width:100%; height:100%; object-fit:cover; }
+  .back { transform:rotateY(180deg); display:grid; place-items:center; padding:14px; text-align:center; font-size:clamp(1rem,1.7vw,1.3rem); line-height:1.35; }
+
+  .poem { background:var(--cherry); color:var(--butter); padding:100px 24px; text-align:center; }
+  .poem h2 { color:var(--paper); font-size:clamp(2.2rem,6vw,3.6rem); margin-bottom:48px; }
+  .poem p { max-width:800px; margin:0 auto 1.3em; font:400 clamp(1.2rem,3vw,1.8rem)/1.45 "Yeseva One",serif; text-wrap:balance; }
+  .poem p:last-child { margin-bottom:0; }
+
+  .letter { max-width:660px; width:calc(100% - 32px); margin:100px auto; padding:clamp(28px,7vw,64px); background:var(--paper); transform:rotate(-.7deg); }
+  .letter p { margin-bottom:1.1em; }
+  .letter p:last-child { margin:0; font-weight:700; color:var(--cherry); }
+
+  .wish { background:var(--butter); text-align:center; padding:90px 20px 0; }
+  .wish h2 { font-size:clamp(2rem,6vw,3.8rem); min-height:2.2em; }
+  .candle { padding:20px 50px 0; display:inline-block; vertical-align:bottom; }
+  .candle span { display:block; margin:auto; }
+  .candle .flame { width:32px; height:54px; margin-bottom:6px; background:radial-gradient(circle at 50% 75%,#fff 12%,#ffb52e 45%,#ef6a2f 100%); border-radius:50% 50% 45% 45%/70% 70% 30% 30%; transform-origin:50% 100%; animation:flicker 1.1s ease-in-out infinite alternate; transition:opacity .3s; }
+  .out .flame { opacity:0; }
+  .wick { width:3px; height:14px; background:var(--ink); }
+  .stick { width:40px; height:170px; background:repeating-linear-gradient(-35deg,var(--cherry) 0 14px,var(--paper) 14px 28px); }
+  @keyframes flicker { from { transform:rotate(-3deg) scaleY(.94); } to { transform:rotate(3deg) scaleY(1.05); } }
+  .confetti { position:fixed; top:-20px; width:10px; height:16px; z-index:20; pointer-events:none; }
+  @media (prefers-reduced-motion:reduce) { .print { transition:none; } .flame { animation:none!important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Happy 22nd, Anannya</h1>
+  <p>Tap a photo. There's something written on the back.</p>
+</header>
+
+<main>
+  <section class="collage" id="collage" aria-label="Photos"></section>
+
+  <section class="poem">
+    <h2>Your birthday song</h2>
+    <p>In every brushstroke there's a story she tells,<br>A world full of colours where her magic dwells</p>
+    <p>Her beauty shines brighter than a full moon's glow,<br>With kindness and wisdom she makes hearts grow</p>
+    <p>She's a dreamer, a thinker, a heart so true,<br>A melody sweeter than the morning dew</p>
+    <p>A bibliophile, Anannya by name,<br>A spark in the dark, a radiant flame</p>
+    <p>Happy birthday Anannya, here's to you,<br>Fearless like a Taylor Swift song, it's true</p>
+    <p>Dancing through life where you belong,<br>A heart of fire, a soul so strong</p>
+    <p>Every word she writes, every thought she shares,<br>Is a page of a book only she dares</p>
+    <p>Happy birthday Anannya, you're one of a kind,<br>An artist and genius, a brilliant mind</p>
+    <p>So here's to you, on your special day,<br>Anannya, you are the way</p>
+    <p>Happy birthday, it's Taylor-made too,<br>A star shining bright under the moon</p>
+  </section>
+
+  <section class="letter" aria-label="Letter">
+    <p>Happy birthday Anannya!</p>
+    <p>You are honestly one of the most amazing people I have met. So hardworking, so sincere, and way too organised for a normal person.</p>
+    <p>I love how you put your whole heart into things, even if it is just a cake or a small sketch. You know what you want and you just keep working for it without making any noise about it. I really look up to you for that, and it pushes me to do better also.</p>
+    <p>All those classes, late nights and random laughs, I am really glad I got to have them with you. And Zurich! So so proud of you for that.</p>
+    <p>I hope you know how special you are, to me and to everyone who has you in their life.</p>
+    <p>I hope you get everything you are working for. Just stay the way you are.</p>
+    <p>Happy birthday once again :)<br>Sammu</p>
+  </section>
+
+  <section class="wish">
+    <h2 id="wishText" aria-live="polite">Make a wish, then tap the candle</h2>
+    <button class="candle" id="candle" aria-label="Blow out the candle">
+      <span class="flame"></span><span class="wick"></span><span class="stick"></span>
+    </button>
+  </section>
+</main>
+
+<script>
+const notes = [
+  "Armed, dangerous and smiling. Nobody is safe.",
+  "Pleading: attempted. Mercy: denied.",
+  "Hairnet, gloves, peace sign. Future Dr. Anannya, everyone.",
+  "Everyone dressed up, and everyone sworn to secrecy.",
+  "Good food, better company.",
+  "All the way to Zurich. You earned every bit of this one.",
+  "More colour on the faces than in the packets.",
+  "Everyone looks lovely, and you nailed the selfie.",
+  "Skincare is serious business. Peace signs are mandatory.",
+  "Even the waterfall ended up as your background.",
+  "One small room, one full frame, a lot of noise.",
+  "Saved this one for last. Happy 22nd, Anannya."
+];
+const tilts = [-5,3,-2,6,-4,2,-3,5];
+const endings = ["jpg","jpeg","png","JPG","JPEG","PNG","webp"];
+const collage = document.getElementById("collage");
+
+notes.forEach((note, i) => {
+  const card = document.createElement("button");
+  const label = `Photo ${i + 1}, turn over`;
+  card.hidden = true;
+  card.className = "photo";
+  card.style.setProperty("--tilt", tilts[i % tilts.length] + "deg");
+  card.setAttribute("aria-label", label);
+  card.innerHTML = '<span class="print"><span class="face front"><img alt=""></span><span class="face back"></span></span>';
+  card.querySelector(".back").textContent = note;
+  collage.append(card);
+
+  const img = card.querySelector("img");
+  let n = 0;
+  img.onload = () => {
+    const r = img.naturalWidth / img.naturalHeight;
+    card.classList.add(r > 1.15 ? "wide" : r < 0.87 ? "tall" : "square");
+    card.hidden = false;
+  };
+  img.onerror = () => {
+    n++;
+    if (n < endings.length) img.src = `${i + 1}.${endings[n]}`;
+    else card.remove();
+  };
+  img.src = `${i + 1}.${endings[0]}`;
+
+  card.onclick = () => {
+    const flipped = card.classList.toggle("flipped");
+    card.setAttribute("aria-label", flipped ? note + " Turn back to photo" : label);
+  };
+});
+
+const candle = document.getElementById("candle");
+candle.onclick = () => {
+  if (candle.classList.contains("out")) return;
+  candle.classList.add("out");
+  candle.setAttribute("aria-label", "The candle is out");
+  document.getElementById("wishText").textContent = "I hope it comes true";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colours = ["#a3112b","#c3daec","#fffefb","#ef6a2f"];
+  for (let i = 0; i < 90; i++) {
+    const bit = document.createElement("i");
+    bit.className = "confetti";
+    bit.style.left = Math.random() * 100 + "vw";
+    bit.style.background = colours[i % 4];
+    document.body.append(bit);
+    bit.animate(
+      [{ transform:"none" }, { transform:`translate(${Math.random()*160-80}px,110vh) rotate(${Math.random()*900}deg)` }],
+      { duration:2200 + Math.random()*2200, delay:Math.random()*500, easing:"ease-in" }
+    ).onfinish = () => bit.remove();
+  }
+};
+</script>
+</body>
+</html>
